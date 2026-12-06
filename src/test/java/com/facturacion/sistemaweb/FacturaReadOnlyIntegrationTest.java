@@ -1,7 +1,10 @@
 package com.facturacion.sistemaweb;
 
 import org.junit.jupiter.api.Test;
+import org.postgresql.Driver;
+import org.postgresql.PGProperty;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.test.context.ActiveProfiles;
@@ -19,6 +22,7 @@ class FacturaReadOnlyIntegrationTest {
     @Autowired FormaPagoRepository formasPago;
     @Autowired jakarta.persistence.EntityManager em;
     @Autowired JdbcTemplate jdbc;
+    @Value("${spring.datasource.url}") String datasourceUrl;
     @Autowired com.facturacion.sistemaweb.service.EmpleadoSesionService sesion;
     @Test @Transactional(readOnly=false)
     void consultasDeBloqueoNoInsertanRegistros() {
@@ -33,7 +37,11 @@ class FacturaReadOnlyIntegrationTest {
         facturas.completo(-1L);detalles.deFactura(-1L);
     }
     @Test void tablasDeFacturaUsanLosNombresFisicosDelEsquemaExistente() {
-        org.junit.jupiter.api.Assertions.assertEquals("SistemaFacturacionWeb",
+        var destino = Driver.parseURL(datasourceUrl, null);
+        org.junit.jupiter.api.Assertions.assertNotNull(destino, "La URL JDBC configurada debe ser de PostgreSQL");
+        String baseConfigurada = PGProperty.PG_DBNAME.get(destino);
+        org.junit.jupiter.api.Assertions.assertNotNull(baseConfigurada, "La URL JDBC debe indicar la base de integración");
+        org.junit.jupiter.api.Assertions.assertEquals(baseConfigurada,
             jdbc.queryForObject("SELECT current_database()",String.class));
         clientesFactura.findById(-1L);
         pagos.findByIdFactura(-1L);
