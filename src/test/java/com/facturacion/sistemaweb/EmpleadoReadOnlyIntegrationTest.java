@@ -1,5 +1,9 @@
 package com.facturacion.sistemaweb;
 
+import static org.hamcrest.Matchers.hasProperty;
+import static org.hamcrest.Matchers.is;
+import org.springframework.test.context.jdbc.Sql;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -50,5 +54,18 @@ class EmpleadoReadOnlyIntegrationTest {
                 .andExpect(status().isOk()).andExpect(view().name("empleados/formulario"));
         }
         mvc.perform(get("/modulos/empleados/0/editar")).andExpect(status().isNotFound());
+    }
+
+    @Test
+    @Transactional
+    @Sql("/integration/h14-empleados.sql")
+    void editarEmpleadoExistenteCargaSusAsociaciones() throws Exception {
+        mvc.perform(get("/modulos/empleados/14001/editar"))
+            .andExpect(status().isOk())
+            .andExpect(view().name("empleados/formulario"))
+            .andExpect(model().attribute("modoEdicion", true))
+            .andExpect(model().attribute("formAction", "/modulos/empleados/14001/editar"))
+            .andExpect(model().attribute("empleadoForm", hasProperty("idPersona", is(14001L))))
+            .andExpect(model().attribute("empleadoForm", hasProperty("idUsuario", is(14001L))));
     }
 }
