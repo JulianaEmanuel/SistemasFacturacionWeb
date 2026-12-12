@@ -12,6 +12,8 @@ anularlos. No modifica inventario, cuentas, personas, empleados o productos.
 | POST | `/modulos/facturas` | Guardado transaccional |
 | GET | `/modulos/facturas/{idFactura}` | Detalle e impresión |
 
+La pantalla de detalle muestra un aviso informativo de que la anulación de facturas aún no está disponible.
+
 Todas requieren sesión, con protección de métodos de servicio. Los administradores
 pueden consultar todos los documentos; las demás cuentas solo los del empleado
 actualmente asociado a ellas. El nombre reservado configurable determina los permisos,
