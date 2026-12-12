@@ -2,6 +2,7 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head('Facturas | Sistema de Facturación Web')}"></head>
 <body class="dashboard-page management-page"><div class="app-shell"><aside th:replace="~{fragments/sidebar :: sidebar('facturas')}"></aside><div class="app-main"><header th:replace="~{fragments/topbar :: topbar('Facturas', 'GESTIÓN')}"></header>
 <main class="content-area"><section class="page-intro"><p class="eyebrow">DOCUMENTOS</p><h2>Gestión de facturas</h2><p>Consulta los documentos emitidos según los permisos de tu cuenta.</p></section>
+<p class="alert alert-info">Las facturas emitidas se conservan en el historial del sistema.</p>
 <div th:if="${errorMessage}" class="alert alert-danger" role="alert" th:text="${errorMessage}"></div>
 <section class="cliente-panel"><div class="cliente-toolbar"><form class="d-flex flex-wrap gap-2 align-items-end" method="get" th:action="@{/modulos/facturas}">
 <div><label class="form-label" for="q">Número, cédula o nombre del cliente</label><input class="form-control" type="search" id="q" name="q" maxlength="100" th:value="${filtro}"></div>
