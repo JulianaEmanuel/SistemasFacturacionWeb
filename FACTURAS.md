@@ -66,6 +66,8 @@ no realizan esta acción.
 Las facturas emitidas no se borran desde este módulo: utiliza una base destinada a
 pruebas si necesitas comprobar el flujo manual sin afectar tus datos de trabajo.
 
+En el listado de facturas se muestra el aviso «Las facturas emitidas se conservan en el historial del sistema».
+
 ## Cálculo y validación
 
 Java utiliza `BigDecimal` y `HALF_UP` a cuatro decimales:
