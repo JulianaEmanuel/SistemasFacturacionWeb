@@ -89,6 +89,11 @@ Informar que la futura anulación será una operación restringida a usuarios au
 - Justificación: Pendiente.
 - Fecha de aprobación: Pendiente.
 
+### Procedimiento de comprobación
+
+1. Abrir el detalle de una factura de prueba.
+2. Verificar que el aviso indique que la anulación aún no está disponible y que, cuando se habilite, requerirá permisos específicos.
+
 ### Resultado de verificación
 
 Pendiente de implementación y comprobación.
