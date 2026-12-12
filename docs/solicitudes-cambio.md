@@ -95,6 +95,11 @@ Informar que la futura anulación será una operación restringida a usuarios au
 - **Fecha de aprobación:** 12/12/2026.
 - **Evidencia:** [Comentario de aprobación del SCCB](https://github.com/JulianaEmanuel/SistemasFacturacionWeb/issues/12#issuecomment-7656767397).
 
+### Procedimiento de comprobación
+
+1. Abrir el detalle de una factura de prueba.
+2. Verificar que el aviso indique que la anulación aún no está disponible y que, cuando se habilite, requerirá permisos específicos.
+
 ### Resultado de verificación
 
 Pendiente de implementación y comprobación.
